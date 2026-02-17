@@ -1,0 +1,15 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Project specific
+debug_error.py
+verify_*.py
+presentation_guide.md
+results/
+models/
+Kaggle Dataset/

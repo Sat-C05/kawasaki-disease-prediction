@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawasaki Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <div class="background-animation"></div>
+    <div class="main-container glass">
+        <div class="content-wrapper">
+            <!-- Left Side: Form -->
+            <div class="form-section">
+                <header>
+                    <h1>Kawasaki Predictor</h1>
+                    <p class="subtitle">AI-Powered Risk Assessment</p>
+                </header>
+
+                <form id="predictionForm">
+                    <div class="form-grid">
+                        <div class="input-group tooltip-container">
+                            <label>Age (Years) <span class="info-icon">i</span>
+                                <span class="tooltip">Patient's age. Infants <1 year are at higher risk.</span>
+                            </label>
+                            <input type="number" id="age" name="Age at Diagnosis" required min="0" max="18" step="0.1"
+                                placeholder="e.g. 5">
+                        </div>
+
+                        <div class="input-group tooltip-container">
+                            <label>Gender <span class="info-icon">i</span>
+                                <span class="tooltip">Biological sex affects susceptibility.</span>
+                            </label>
+                            <select id="gender" name="Gender" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Ethnicity</label>
+                            <select id="ethnicity" name="Ethnicity" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="Asian">Asian</option>
+                                <option value="Black">Black</option>
+                                <option value="Caucasian">Caucasian</option>
+                                <option value="Hispanic">Hispanic</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group tooltip-container">
+                            <label>Fever (Days) <span class="info-icon">i</span>
+                                <span class="tooltip">Duration of fever > 5 days is a classic diagnostic
+                                    criterion.</span>
+                            </label>
+                            <input type="number" id="fever" name="Fever Duration" required min="1" max="30"
+                                placeholder="e.g. 7">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Primary Symptom</label>
+                            <select id="symptoms" name="Symptoms" required>
+                                <option value="Rash">Rash</option>
+                                <option value="Conjunctivitis">Conjunctivitis</option>
+                                <option value="Strawberry Tongue">Strawberry Tongue</option>
+                                <option value="Peeling Skin">Peeling Skin</option>
+                                <option value="Lymph Node Swelling">Lymph Node Swelling</option>
+                                <option value="Red Eyes">Red Eyes</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group tooltip-container">
+                            <label>Lab Findings <span class="info-icon">i</span>
+                                <span class="tooltip">CRP and ESR measure inflammation levels.</span>
+                            </label>
+                            <select id="lab" name="Laboratory Tests" required>
+                                <option value="High CRP">High CRP</option>
+                                <option value="Low Albumin">Low Albumin</option>
+                                <option value="Elevated ESR">Elevated ESR</option>
+                                <option value="Normal">Normal</option>
+                                <option value="Abnormal Liver Function">Abnormal Liver Function</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group tooltip-container">
+                            <label>Echocardiography <span class="info-icon">i</span>
+                                <span class="tooltip">Crucial for detecting heart complications.</span>
+                            </label>
+                            <select id="echo" name="Echocardiography" required>
+                                <option value="Normal">Normal</option>
+                                <option value="Dilation">Dilation</option>
+                                <option value="Aneurysm">Aneurysm</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Current Status</label>
+                            <select id="status" name="Clinical Outcomes" required>
+                                <option value="Stable">Stable</option>
+                                <option value="Improvement">Improvement</option>
+                                <option value="Worsening">Worsening</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Treatment</label>
+                            <select id="treatment" name="Treatment Approach" required>
+                                <option value="IVIG">IVIG</option>
+                                <option value="Aspirin">Aspirin</option>
+                                <option value="Steroids">Steroids</option>
+                                <option value="Observational">Observational</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Complications</label>
+                            <select id="complications" name="Complications" required>
+                                <option value="None">None</option>
+                                <option value="Coronary Artery Aneurysm">Coronary Artery Aneurysm</option>
+                                <option value="Myocarditis">Myocarditis</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Analyze Risk</button>
+                </form>
+            </div>
+
+            <!-- Right Side: Info / Results -->
+            <div class="info-section">
+                <!-- Idle State -->
+                <div id="default-info">
+                    <h2>Disease Overview</h2>
+                    <p>Kawasaki Disease is a condition that causes inflammation in the walls of some blood vessels in
+                        the body.</p>
+                    <div class="info-card">
+                        <h3>Critical Factors</h3>
+                        <ul>
+                            <li><strong>Age:</strong> Children under 5 are most affected.</li>
+                            <li><strong>Fever:</strong> Persistent high fever is a key sign.</li>
+                            <li><strong>Heart Risk:</strong> Untreated cases may lead to coronary artery aneurysms.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Result State -->
+                <div id="result-panel" class="hidden">
+                    <h2>Risk Analysis</h2>
+
+                    <div class="score-card">
+                        <div class="score-ring">
+                            <span id="risk-score">0%</span>
+                            <small>Probability</small>
+                        </div>
+                        <h3 id="prediction-label">Pending...</h3>
+                    </div>
+
+                    <div class="model-consensus">
+                        <h4>AI Model Consensus</h4>
+                        <div class="model-grid" id="modelGrid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="explanation-box">
+                        <h4>Key Drivers</h4>
+                        <ul id="explanationList">
+                            <!-- JS populates this -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('#predictionForm').on('submit', function (e) {
+                e.preventDefault();
+
+                // Show loading state if needed
+                $('.btn-submit').text('Analyzing...').css('opacity', '0.7');
+
+                var formData = $(this).serializeArray();
+                var dataObj = {};
+                $(formData).each(function (index, obj) {
+                    dataObj[obj.name] = obj.value;
+                });
+
+                // Default values for missing backend fields
+                dataObj['Location'] = 'Urban';
+                dataObj['Follow-up Visits'] = 'Scheduled';
+
+                $.ajax({
+                    url: '/predict',
+                    type: 'POST',
+                    data: dataObj,
+                    success: function (response) {
+                        $('.btn-submit').text('Analyze Risk').css('opacity', '1');
+
+                        // Switch views
+                        $('#default-info').hide();
+                        $('#result-panel').removeClass('hidden').addClass('visible');
+
+                        // Update Text
+                        $('#prediction-label').text(response.prediction);
+
+                        // Update Score
+                        let prob = parseFloat(response.probability);
+                        $('#risk-score').text(prob.toFixed(1) + '%');
+
+                        // Color Logic
+                        $('.score-ring').removeClass('risk-low risk-mid risk-high');
+                        $('#prediction-label').removeClass('text-low text-mid text-high');
+
+                        let colorClass = 'risk-low';
+                        if (response.prediction === 'Severe') colorClass = 'risk-high';
+                        else if (response.prediction === 'Mild') colorClass = 'risk-mid';
+
+                        $('.score-ring').addClass(colorClass);
+                        $('#prediction-label').addClass('text-' + colorClass.split('-')[1]);
+
+                        // Populate Model Grid
+                        $('#modelGrid').empty();
+                        if (response.model_votes) {
+                            // Sort by weight desc if available
+                            const entries = Object.entries(response.model_votes).sort((a, b) => (b[1].weight || 0) - (a[1].weight || 0));
+
+                            for (const [model, vote] of entries) {
+                                let mColor = 'risk-low';
+                                if (vote.prediction === 'Severe') mColor = 'risk-high';
+                                else if (vote.prediction === 'Mild') mColor = 'risk-mid';
+
+                                // Default strategy text if missing
+                                const strategy = vote.strategy || 'General Classification';
+                                const weight = vote.weight || 0;
+
+                                let html = `
+                                    <div class="model-card tooltip-container">
+                                        <h5>
+                                            ${model} 
+                                            ${weight > 0 ? `<span class="weight-badge" title="Voting Power">${weight}% Power</span>` : ''}
+                                        </h5>
+                                        <p class="model-strategy">${strategy}</p>
+                                        <div class="model-stat">
+                                            <span class="m-pred ${mColor}">${vote.prediction}</span>
+                                            <span class="m-conf">${vote.confidence}%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="fill ${mColor}" style="width: ${vote.confidence}%"></div>
+                                        </div>
+                                    </div>
+                                `;
+                                $('#modelGrid').append(html);
+                            }
+                        }
+
+                        // Populate explanations
+                        $('#explanationList').empty();
+                        if (response.explanations && response.explanations.length > 0) {
+                            response.explanations.forEach(function (item) {
+                                $('#explanationList').append(`<li>${item}</li>`);
+                            });
+                        } else {
+                            $('#explanationList').append('<li>No specific risk factors identified.</li>');
+                        }
+                    },
+                    error: function (error) {
+                        console.log(error);
+                        alert('Error making prediction.');
+                        $('.btn-submit').text('Analyze Risk').css('opacity', '1');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

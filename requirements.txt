@@ -1,0 +1,11 @@
+
+kaggle
+pandas
+numpy
+scikit-learn
+imbalanced-learn
+xgboost
+catboost
+matplotlib
+seaborn
+shap
