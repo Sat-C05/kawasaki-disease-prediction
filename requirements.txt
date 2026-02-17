@@ -9,3 +9,6 @@ catboost
 matplotlib
 seaborn
 shap
+Flask
+gunicorn
+joblib
