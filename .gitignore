@@ -10,6 +10,7 @@ venv/
 debug_error.py
 verify_*.py
 presentation_guide.md
+DEPLOYMENT.md
 results/
 models/
 Kaggle Dataset/

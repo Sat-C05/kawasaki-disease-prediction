@@ -7,6 +7,7 @@
     <title>Kawasaki Disease Prediction</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
@@ -17,6 +18,7 @@
             <!-- Left Side: Form -->
             <div class="form-section">
                 <header>
+                    <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Home</a>
                     <h1>Kawasaki Predictor</h1>
                     <p class="subtitle">AI-Powered Risk Assessment</p>
                 </header>
@@ -170,9 +172,9 @@
 
                     <div class="explanation-box">
                         <h4>Key Drivers</h4>
-                        <ul id="explanationList">
+                        <div id="explanationList" class="explanation-list">
                             <!-- JS populates this -->
-                        </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -263,12 +265,32 @@
 
                         // Populate explanations
                         $('#explanationList').empty();
+
+                        function getIcon(text) {
+                            text = text.toLowerCase();
+                            if (text.includes('age') || text.includes('infant')) return 'fa-baby';
+                            if (text.includes('fever')) return 'fa-temperature-high';
+                            if (text.includes('male') || text.includes('gender')) return 'fa-mars';
+                            if (text.includes('female')) return 'fa-venus';
+                            if (text.includes('lab') || text.includes('crp') || text.includes('esr') || text.includes('albumin')) return 'fa-flask';
+                            if (text.includes('heart') || text.includes('coronary') || text.includes('echo')) return 'fa-heartbeat';
+                            if (text.includes('treatment') || text.includes('ivig')) return 'fa-pills';
+                            return 'fa-info-circle';
+                        }
+
                         if (response.explanations && response.explanations.length > 0) {
                             response.explanations.forEach(function (item) {
-                                $('#explanationList').append(`<li>${item}</li>`);
+                                const iconClass = getIcon(item);
+                                const html = `
+                                    <div class="explanation-card">
+                                        <i class="fas ${iconClass} exp-icon"></i>
+                                        <div class="exp-text">${item}</div>
+                                    </div>
+                                `;
+                                $('#explanationList').append(html);
                             });
                         } else {
-                            $('#explanationList').append('<li>No specific risk factors identified.</li>');
+                            $('#explanationList').append('<div class="explanation-card"><i class="fas fa-check-circle exp-icon"></i><div class="exp-text">No specific risk factors identified.</div></div>');
                         }
                     },
                     error: function (error) {

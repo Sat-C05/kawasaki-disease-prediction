@@ -16,7 +16,11 @@ app = Flask(__name__)
 artifacts = load_inference_artifacts(os.path.join(os.path.dirname(__file__), 'models'))
 
 @app.route('/')
-def index():
+def home():
+    return render_template('home.html')
+
+@app.route('/assessment')
+def assessment():
     return render_template('index.html')
 
 @app.route('/predict', methods=['POST'])

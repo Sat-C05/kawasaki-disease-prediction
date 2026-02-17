@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawasaki Disease Predictor - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Landing Page Specific Styles */
+        .landing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #a5f3fc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 2rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            padding: 2rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .info-card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .team-section {
+            text-align: center;
+        }
+
+        .team-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <div class="landing-container">
+        <!-- Hero Section -->
+        <section class="hero-section glass">
+            <h1 class="hero-title">Early Detection Saves Hearts</h1>
+            <p class="hero-subtitle">
+                Kawasaki Disease is a leading cause of acquired heart disease in children.
+                Our AI-powered tool assists clinicians in rapidly assessing risk levels
+                to enable timely treatment.
+            </p>
+            <a href="/assessment" class="cta-button">
+                Start Risk Assessment <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </section>
+
+        <!-- Info Grid -->
+        <section class="info-grid">
+            <div class="info-card glass">
+                <h3><i class="fas fa-brain"></i> AI Logic</h3>
+                <p>
+                    Powered by an ensemble of XGBoost, CatBoost, and AdaBoost models,
+                    trained on over 3,000 clinical records to achieve high accuracy.
+                </p>
+            </div>
+            <div class="info-card glass">
+                <h3><i class="fas fa-chart-line"></i> Data Driven</h3>
+                <p>
+                    Analyzes key biomarkers like Fever Duration, Age, and Lab Results
+                    to predict outcome severity with statistical confidence.
+                </p>
+            </div>
+            <div class="info-card glass">
+                <h3><i class="fas fa-user-md"></i> Clinical Aid</h3>
+                <p>
+                    Designed as a decision support system to complement clinical judgment,
+                    providing transparent explanations for every prediction.
+                </p>
+            </div>
+        </section>
+
+        <!-- Team / About -->
+        <section class="team-section">
+            <h2 class="glass-text">About The Project</h2>
+            <div class="glass" style="padding: 2rem; max-width: 800px; margin: 0 auto;">
+                <p style="color: var(--text-muted); line-height: 1.8;">
+                    This project was developed to address the challenge of diagnosing Kawasaki Disease early.
+                    By leveraging advanced machine learning techniques, we aim to reduce the risk of
+                    coronary artery aneurysms through timely intervention.
+                    <br><br>
+                    <strong>Team:</strong> [Your Name/Team Name]
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Font Awesome for Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+</body>
+
+</html>
